@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI新纪元：赋能案例研究的全景与实践</title>
+    
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --gradient-blue-purple: linear-gradient(90deg, #4f46e5, #d946ef);
+            --gradient-purple-pink: linear-gradient(90deg, #8b5cf6, #ec4899);
+            --gradient-teal-blue: linear-gradient(90deg, #14b8a6, #3b82f6);
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f0f2f5;
+            color: #1a202c;
+        }
+
+        /* 动画效果 */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gemini风格渐变文字 */
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* 玻璃质感卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 导航枢纽卡片 */
+        .hub-card {
+            transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+            border: 1px solid transparent;
+        }
+        .hub-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        
+        /* 装饰性背景渐变辉光 */
+        .glow-background::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background-image: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 60%);
+            z-index: -1;
+            opacity: 0.7;
+            filter: blur(100px);
+        }
+        
+        /* 交互式工作流样式 */
+        .workflow-node {
+            transition: all 0.3s var(--ease-out-expo);
+        }
+        .workflow-node.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.4), 0 10px 20px rgba(0,0,0,0.1);
+            background: var(--gradient-teal-blue);
+            color: white;
+        }
+        .workflow-connector-h {
+            flex-grow: 1;
+            height: 2px;
+            background-color: #d1d5db;
+        }
+        .workflow-connector-v {
+            width: 2px;
+            height: 2rem; /* 32px */
+            background-color: #d1d5db;
+        }
+        .workflow-details-panel {
+            transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+        }
+        
+        /* 视频文字卡片样式 */
+        .video-text-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+        .video-text-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.2);
+        }
+        .video-text-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(#d1d5db 0.5px, transparent 0.5px);
+            background-size: 12px 12px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- 顶部固定导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between backdrop-blur-md bg-white/70 rounded-full border border-gray-200 shadow-lg px-6 py-2">
+                <a href="#home" class="text-lg font-bold text-gray-800 flex items-center">
+                    <i class="fas fa-brain mr-2" style="background: var(--gradient-blue-purple); -webkit-background-clip: text; color: transparent;"></i>
+                    AI赋能案例研究
+                </a>
+                <nav class="hidden md:flex items-center space-x-6 text-sm mr-4">
+                    <a href="#know-what" class="text-gray-600 hover:text-purple-500 transition">Know What</a>
+                    <a href="#know-how" class="text-gray-600 hover:text-purple-500 transition">Know How</a>
+                    <a href="#conclusion" class="text-gray-600 hover:text-purple-500 transition">总结展望</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 模块一: 主页 -->
+        <section id="home" class="relative min-h-screen flex flex-col items-center justify-center container mx-auto px-6 pt-32 pb-16 text-center overflow-hidden glow-background">
+            <div class="fade-in-up">
+                <p class="font-semibold text-purple-600 mb-2">从“未来概念”到“生产力工具”</p>
+                <h1 class="text-5xl md:text-7xl font-black text-gray-900 leading-tight mb-6">
+                    AI新纪元
+                    <span class="gradient-text" style="background-image: var(--gradient-blue-purple)">赋能案例研究</span>
+                    的全景与实践
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-12 max-w-4xl mx-auto font-light">
+                    当前的人工智能(AI)浪潮并非一个短暂的技术趋势，而是一次深刻的平台级变革。AI已经从一个遥远的未来概念，迅速演变为能够深度嵌入知识工作流程的生产力工具。无论是微软CEO萨提亚·纳德拉，还是标普全球市场财智等分析机构，都将当前企业对生成式AI的采纳描述为一个关键的“拐点”。本次分享的目的，就是深入剖析AI何以成为我们研究工作中的决定性力量。
+                </p>
+            </div>
+            
+            <!-- 三大支柱 -->
+            <div class="w-full max-w-6xl mx-auto mb-24 fade-in-up" style="transition-delay: 200ms;">
+                <h3 class="text-3xl font-bold text-center text-gray-800 mb-4">变革的奇点：解构AI生产力爆发的三大支柱</h3>
+                 <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12 font-light">
+                    这一转变的核心在于三大关键技术支柱——算力、算法和数据——在同一时期达到了临界成熟度。它们并非孤立发展，而是形成了一个强大的、自我强化的正反馈循环，最终催生了我们今天所见的生成式AI的“iPhone时刻”。
+                </p>
+                 <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <!-- 卡片1: 算力 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-microchip text-3xl mr-4" style="color: #4f46e5;"></i>
+                            <h4 class="text-xl font-bold text-gray-900">支柱一：算力的指数级增长</h4>
+                        </div>
+                        <p class="text-gray-700 mb-4 text-sm font-light">AI模型的训练与推理需要海量的并行计算，而图形处理器(GPU)的性能在过去十年实现了数个数量级的爆炸性增长。</p>
+                        <ul class="space-y-2 text-sm text-gray-600 list-disc list-inside font-light">
+                            <li><strong class="font-semibold">性价比:</strong> 以每美元可获得的浮点运算次数(FLOP/s per \$)衡量，GPU的性价比大约每2.5年翻一番。</li>
+                            <li><strong class="font-semibold">黄氏定律:</strong> 英伟达CEO黄仁勋提出的“黄氏定律”更为激进，认为GPU性能的翻倍周期接近一年。</li>
+                            <li><strong class="font-semibold">性能飞跃:</strong> 2012年的NVIDIA K20X单精度性能约为3.95 TFLOPS，而今天的NVIDIA H100在FP8精度下性能可高达3,958 TFLOPS。</li>
+                        </ul>
+                    </div>
+                    <!-- 卡片2: 算法 -->
+                     <div class="glass-card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-cogs text-3xl mr-4" style="color: #8b5cf6;"></i>
+                            <h4 class="text-xl font-bold text-gray-900">支柱二：Transformer算法架构的革命</h4>
+                        </div>
+                        <p class="text-gray-700 mb-4 text-sm font-light">2017年提出的Transformer架构，以其核心的“自注意力机制”，彻底改变了自然语言处理领域，解决了传统RNN/LSTM架构的两大瓶颈。</p>
+                        <ul class="space-y-2 text-sm text-gray-600 list-disc list-inside font-light">
+                           <li><strong class="font-semibold">并行处理:</strong> 完美适配GPU的并行计算能力，极大提升训练速度。</li>
+                            <li><strong class="font-semibold">克服长依赖:</strong> 从根本上解决了处理长文本时难以捕捉远距离词语依赖关系的问题。</li>
+                            <li><strong class="font-semibold">一个比喻:</strong> 将人类补全句子时关注关键词的认知过程数学化，让每个词元都能评估与句中所有词元的关联度。</li>
+                        </ul>
+                    </div>
+                    <!-- 卡片3: 数据 -->
+                     <div class="glass-card p-6 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-database text-3xl mr-4" style="color: #14b8a6;"></i>
+                            <h4 class="text-xl font-bold text-gray-900">支柱三：数字数据的空前规模</h4>
+                        </div>
+                        <p class="text-gray-700 mb-4 text-sm font-light">我们正处在一个前所未有的“泽字节(Zettabyte)时代”。强大的算力和算法如同引擎和设计图，而海量的数据是驱动AI模型训练的燃料。</p>
+                        <ul class="space-y-2 text-sm text-gray-600 list-disc list-inside font-light">
+                            <li><strong class="font-semibold">规模预测:</strong> 根据IDC预测，全球数据圈到2025年将达175至181ZB。1 ZB = 1万亿GB。</li>
+                            <li><strong class="font-semibold">数据类型:</strong> 约70%-90%为非结构化数据（文本、图片等），是训练现代AI模型的理想原料。</li>
+                            <li><strong class="font-semibold">形象比喻:</strong> 一个人以平均网速下载2025年全球数据，需花费18亿年。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 导航枢纽 -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full fade-in-up" style="transition-delay: 400ms;">
+                <a href="#know-what" class="hub-card block p-8 rounded-2xl glass-card shadow-xl text-left">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Know What</h2>
+                    <p class="text-gray-600 mb-4">理论与认知</p>
+                    <p class="font-light text-gray-700">为AI建立准确、深刻且实用的心智模型，掌握其核心工作原理与关键工具，为高效利用打下坚实基础。</p>
+                    <span class="inline-block mt-6 font-semibold text-purple-600">探索理论基础 <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+                 <a href="#know-how" class="hub-card block p-8 rounded-2xl glass-card shadow-xl text-left">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Know How</h2>
+                    <p class="text-gray-600 mb-4">框架与实践</p>
+                    <p class="font-light text-gray-700">将理论与案例研究工作流深度绑定，系统性学习从选题到成稿的五个关键阶段中，具体、可操作的AI应用范式。</p>
+                     <span class="inline-block mt-6 font-semibold text-purple-600">查看实践框架 <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 模块二: Know What -->
+        <section id="know-what" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-20 fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="gradient-text" style="background-image: var(--gradient-purple-pink)">Know What</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">为AI建立准确、深刻且实用的心智模型，是高效利用它的前提。</p>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- LLM心智模型 -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center fade-in-up">
+                        <div class="p-8 glass-card rounded-2xl">
+                             <h3 class="text-2xl font-bold text-gray-900 mb-4">核心心智模型: 理解LLM</h3>
+                             <p class="text-gray-700 mb-4 font-light">
+                                为了有效地利用AI，我们必须为其建立一个准确的心智模型。大语言模型(LLM)的核心工作原理并非人类意义上的“理解”或“思考”，而是一个基于概率的下一词元预测引擎。
+                             </p>
+                             <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                                <h4 class="font-bold text-gray-800">一个贴切的比喻：“博览群书但缺乏事实判断力的超级实习生”</h4>
+                                <p class="text-sm text-gray-600 mt-2 font-light">它“博览群书”，因为它学习了近乎整个互联网的文本数据；但它缺乏“事实判断力”，因为它的目标是生成一个<strong class="font-semibold">统计上最可能(plausible)</strong>的文本序列，而非一个<strong class="font-semibold">事实上最准确(accurate)</strong>的陈述。</p>
+                             </div>
+                             <div class="mt-4 p-4 bg-red-50 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+                                <h4 class="font-bold">关键缺陷: “幻觉” (Hallucination)</h4>
+                                <p class="text-sm font-light">这种机制直接导致了AI最广为人知的缺陷。一个深刻的警示案例是，曾有律师使用ChatGPT生成的、包含虚构判例的法律文书提交给法庭并因此受到严厉制裁。这警示我们，在严肃的研究工作中，<strong class="font-semibold">绝对不能盲目信任LLM的输出</strong>。</p>
+                             </div>
+                        </div>
+                        <!-- 视频文字卡片 -->
+                        <div class="space-y-8">
+                             <a href="https://www.bilibili.com/video/BV12N411x7FL/?spm_id_from=333.1387.homepage.video_card.click" target="_blank" class="video-text-card block p-12 rounded-2xl glass-card text-center">
+                                 <p class="text-2xl font-light text-gray-600">究竟啥是</p>
+                                 <p class="text-6xl font-black gradient-text" style="background-image: var(--gradient-purple-pink);">大语言模型</p>
+                             </a>
+                             <a href="https://www.bilibili.com/video/BV1ZG411y7aZ?spm_id_from=333.788.videopod.sections&vd_source=adb294c41754cd8c7b449ebe5efb79ed" target="_blank" class="video-text-card block p-12 rounded-2xl glass-card text-center">
+                                 <p class="text-3xl font-bold text-teal-600">ChatGPT的</p>
+                                 <p class="text-6xl font-black gradient-text" style="background-image: var(--gradient-teal-blue);">原理是啥？</p>
+                             </a>
+                        </div>
+                    </div>
+                    
+                     <!-- 核心工具箱 -->
+                    <div class="fade-in-up">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-12 text-center">研究者的核心工具箱：驾驭“超级实习生”的三大指令</h3>
+                        <div class="grid md:grid-cols-3 gap-8 text-left">
+                            <div class="p-6 glass-card rounded-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <i class="fas fa-terminal text-3xl mb-4" style="color: #4f46e5;"></i>
+                                <h4 class="font-bold text-xl mb-2">1. 提示词工程 (Prompt)</h4>
+                                <p class="text-sm font-light text-gray-600">从“关键词搜索”到“任务委派”的思维转变。一个结构化的提示词能极大提升输出质量：<br/><strong class="font-semibold">角色 + 任务 + 约束 = 高质量输出</strong>。</p>
+                            </div>
+                            <div class="p-6 glass-card rounded-2xl border-2 border-purple-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <i class="fas fa-book-open text-3xl mb-4" style="color: #8b5cf6;"></i>
+                                <h4 class="font-bold text-xl mb-2">2. 检索增强生成 (RAG)</h4>
+                                <p class="text-sm font-light text-gray-600">解决“幻觉”问题的关键工程方案，是案例研究的<strong class="font-semibold">技术基石</strong>。它通过外部知识库“锚定”LLM的回答，确保其有据可查。</p>
+                                <details class="text-xs mt-2">
+                                    <summary class="cursor-pointer font-semibold text-purple-600">查看四步工作流</summary>
+                                    <ol class="mt-2 space-y-1 list-decimal list-inside text-gray-500">
+                                        <li><strong class="font-semibold">索引(Indexing):</strong> 将私有文档切分、向量化，存入向量数据库。</li>
+                                        <li><strong class="font-semibold">检索(Retrieval):</strong> 在私有库中检索与问题最相关的文本片段。</li>
+                                        <li><strong class="font-semibold">增强(Augmentation):</strong> 将检索到的片段与原始问题打包成新提示词。</li>
+                                        <li><strong class="font-semibold">生成(Generation):</strong> 指示LLM“<strong class="font-semibold">请仅根据所提供的上下文信息来回答问题</strong>”。</li>
+                                    </ol>
+                                </details>
+                            </div>
+                            <div class="p-6 glass-card rounded-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <i class="fas fa-paint-brush text-3xl mb-4" style="color: #ec4899;"></i>
+                                <h4 class="font-bold text-xl mb-2">3. 微调 (Fine-tuning)</h4>
+                                <p class="text-sm font-light text-gray-600">通过在特定数据集上补充训练，将特定的<strong class="font-semibold">“技能”或“风格”永久地固化到模型参数中</strong>。RAG提供“知识”，微调教授“风格”，二者互补。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 核心战略框架 -->
+                    <div class="fade-in-up">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-12 text-center">研究工作的AI定制化战略框架</h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                            <div class="p-6 glass-card rounded-xl hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                                <h4 class="font-bold">路径一：公域大模型</h4>
+                                <p class="text-xs text-gray-500">低私密性, 低复杂度</p>
+                                <p class="text-sm mt-2 font-light">直接使用ChatGPT、Kimi等处理公开信息。如可口可乐利用GPT-4生成广告文案。</p>
+                            </div>
+                            <div class="p-6 glass-card rounded-xl border-2 border-purple-500 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                                <h4 class="font-bold">路径二：RAG私有知识库</h4>
+                                <p class="text-xs text-gray-500">高私密性, 任意复杂度</p>
+                                <p class="text-sm mt-2 font-light"><strong class="font-semibold">案例研究的核心战略路径</strong>。如摩根士丹利部署内部知识助手索引超10万份研究报告。</p>
+                            </div>
+                             <div class="p-6 glass-card rounded-xl hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                                <h4 class="font-bold">路径三：模型微调</h4>
+                                <p class="text-xs text-gray-500">高私密性, 高复杂度</p>
+                                <p class="text-sm mt-2 font-light">当需求关乎特定行为或风格时。如Harvey Al在法律文书上微调模型，使其掌握法律推理逻辑。</p>
+                            </div>
+                             <div class="p-6 glass-card rounded-xl hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                                <h4 class="font-bold">路径四：自主训练</h4>
+                                <p class="text-xs text-gray-500">最高私密性与复杂度</p>
+                                <p class="text-sm mt-2 font-light">从零训练基础大模型，需数十亿美元投资，仅限科技巨头，不适用于我们。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块三: Know How -->
+        <section id="know-how" class="py-24">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="gradient-text" style="background-image: var(--gradient-teal-blue)">Know How</span>
+                    </h2>
+                     <p class="text-lg text-gray-600 max-w-3xl mx-auto">从“手工作坊”到“人机协同的智能工厂”，将AI系统性地嵌入案例研究的全流程。</p>
+                </div>
+                
+                <!-- 交互式工作流 -->
+                <div id="interactive-workflow" class="w-full max-w-5xl mx-auto mb-12 fade-in-up">
+                    <!-- Desktop View -->
+                    <div class="hidden md:flex items-center justify-center">
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b1-details">
+                            <p class="font-bold text-lg">B1</p><p class="text-xs">选题</p>
+                        </div>
+                        <div class="workflow-connector-h"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b2-details">
+                            <p class="font-bold text-lg">B2</p><p class="text-xs">预研</p>
+                        </div>
+                        <div class="workflow-connector-h"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b3-details">
+                            <p class="font-bold text-lg">B3</p><p class="text-xs">访谈准备</p>
+                        </div>
+                        <div class="workflow-connector-h"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b4-details">
+                            <p class="font-bold text-lg">B4</p><p class="text-xs">访谈中</p>
+                        </div>
+                        <div class="workflow-connector-h"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b5-details">
+                            <p class="font-bold text-lg">B5</p><p class="text-xs">访谈后</p>
+                        </div>
+                    </div>
+                    <!-- Mobile View -->
+                    <div class="flex flex-col items-center justify-center md:hidden">
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b1-details">
+                            <p class="font-bold text-lg">B1</p><p class="text-xs">选题</p>
+                        </div>
+                        <div class="workflow-connector-v"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b2-details">
+                            <p class="font-bold text-lg">B2</p><p class="text-xs">预研</p>
+                        </div>
+                        <div class="workflow-connector-v"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b3-details">
+                            <p class="font-bold text-lg">B3</p><p class="text-xs">访谈准备</p>
+                        </div>
+                        <div class="workflow-connector-v"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b4-details">
+                            <p class="font-bold text-lg">B4</p><p class="text-xs">访谈中</p>
+                        </div>
+                        <div class="workflow-connector-v"></div>
+                        <div class="workflow-node cursor-pointer flex-shrink-0 w-24 h-24 rounded-full border-2 border-gray-300 flex flex-col items-center justify-center bg-white" data-target="b5-details">
+                            <p class="font-bold text-lg">B5</p><p class="text-xs">访谈后</p>
+                        </div>
+                    </div>
+                    <!-- Details Panels -->
+                    <div id="workflow-details" class="mt-8">
+                        <div id="b1-details" class="workflow-details-panel p-6 glass-card rounded-2xl">
+                             <h3 class="text-xl font-bold mb-3"><span class="text-teal-500">B1.</span> 选题与线索扫描</h3>
+                             <ul class="space-y-2 text-sm font-light text-gray-600 list-disc list-inside">
+                                 <li><strong class="font-semibold">行业/赛道雷达:</strong> 快速生成任何细分赛道的产业图谱、识别关键参与者、分析其商业模式，输出结构化的竞争格局图。</li>
+                                 <li><strong class="font-semibold">关键事件时间线:</strong> 自动聚合目标公司的重大新闻、财报发布、高管变动等公开信息，并将其整理成一条清晰、可视化的发展时间线。</li>
+                                 <li><strong class="font-semibold">对标案例库分析:</strong> 构建HBS等案例库摘要的RAG知识库，分析案例主题、行业分布与教学点，发现选题热点与空白。</li>
+                                 <li><strong class="font-semibold">冲突点挖掘:</strong> 利用LLM的推理能力，初步识别企业在战略、渠道、组织等方面的潜在决策困境。</li>
+                             </ul>
+                        </div>
+                        <div id="b2-details" class="workflow-details-panel p-6 glass-card rounded-2xl hidden">
+                             <h3 class="text-xl font-bold mb-3"><span class="text-teal-500">B2.</span> 预研与文献综述</h3>
+                             <ul class="space-y-2 text-sm font-light text-gray-600 list-disc list-inside">
+                                 <li><strong class="font-semibold">自动化文献综述:</strong> 将数十篇研报上传至RAG知识库，从线性的“阅读-笔记”模式，转变为高效的“对话-生成”模式。</li>
+                                 <li><strong class="font-semibold">生成“观点-证据-来源”表:</strong> 提问后AI生成结构化表格，包含观点、原文引用和精确来源(文件名及页码)，确保有据可查。</li>
+                                 <li><strong class="font-semibold">识别观点冲突:</strong> 指令AI找出并列出文献中关于同一议题的相互矛盾或不一致的观点，自动生成“待验证问题清单”。</li>
+                             </ul>
+                        </div>
+                        <div id="b3-details" class="workflow-details-panel p-6 glass-card rounded-2xl hidden">
+                            <h3 class="text-xl font-bold mb-3"><span class="text-teal-500">B3.</span> 访谈准备</h3>
+                             <ul class="space-y-2 text-sm font-light text-gray-600 list-disc list-inside">
+                                 <li><strong class="font-semibold">生成问题树:</strong> 基于“待验证问题清单”，利用LLM生成动态的访谈问题树，包含针对不同回答的追问分支。</li>
+                                 <li><strong class="font-semibold">模拟访谈对象:</strong> 进行“角色扮演”式演练，给AI设定角色和立场进行提问练习，预判对方的关注点和回答角度。</li>
+                                 <li><strong class="font-semibold">风险词提示:</strong> AI审查访谈提纲，识别并高亮可能触及商业机密或个人隐私的敏感话题。</li>
+                             </ul>
+                        </div>
+                        <div id="b4-details" class="workflow-details-panel p-6 glass-card rounded-2xl hidden">
+                             <h3 class="text-xl font-bold mb-3"><span class="text-teal-500">B4.</span> 访谈中 (实时)</h3>
+                             <ul class="space-y-2 text-sm font-light text-gray-600 list-disc list-inside">
+                                 <li><strong class="font-semibold">实时语音转写与说话人分离:</strong> AI工具实时将对话转为文字，并自动区分和标记不同发言人，让研究员专注于倾听。</li>
+                                 <li><strong class="font-semibold">实时要点摘录:</strong> 自动识别并标记对话中的关键决策、具体数据、项目名称、承诺事项等。</li>
+                                 <li><strong class="font-semibold">会后10分钟交付:</strong> 访谈结束后，带时间戳的逐字稿、摘要、关键事件和待办事项列表可自动生成。</li>
+                             </ul>
+                        </div>
+                        <div id="b5-details" class="workflow-details-panel p-6 glass-card rounded-2xl hidden">
+                            <h3 class="text-xl font-bold mb-3"><span class="text-teal-500">B5.</span> 访谈后</h3>
+                             <ul class="space-y-2 text-sm font-light text-gray-600 list-disc list-inside">
+                                 <li><strong class="font-semibold">构建可点击的引文库:</strong> 逐字稿的每一句话都与原始录音精确对齐，引文不再是纯文本，而是可点击回放、可验证的“证据”。</li>
+                                 <li><strong class="font-semibold">冲突证词自动比对:</strong> AI的“杀手级应用”。将多份逐字稿导入分析，AI会自动并排呈现不同访谈者关于同一事件的矛盾证词。</li>
+                                 <li><strong class="font-semibold">可视化时间轴:</strong> 将多次访谈中涉及的关键事件、决策点按时间顺序自动抽取并可视化呈现，构建清晰的叙事主线。</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 模块四: 总结与未来展望 -->
+        <section id="conclusion" class="py-24 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                 <div class="mb-16 fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="gradient-text" style="background-image: var(--gradient-blue-purple)">战略总结</span> 与未来展望
+                    </h2>
+                </div>
+                
+                 <!-- 核心收获 -->
+                <div class="max-w-4xl mx-auto mb-16 p-8 glass-card rounded-2xl fade-in-up">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">核心收获：AI的角色是“增强”而非“替代”</h3>
+                    <p class="text-gray-600 font-light">
+                        贯穿本次分享的核心思想是，AI在案例研究中的角色是“增强”(Augmentation)。它的价值在于处理可计算、模式化的“推演”(reckoning)任务，从而将人类知识工作者解放出来，专注于需要经验、伦理和创造性判断的“决断”(judgment)任务。它是我们专业能力的放大器和杠杆，旨在实现“80/20法则的颠倒”——将我们从占据80%时间的案头工作中解放，聚焦于价值最高的核心思考活动。
+                    </p>
+                </div>
+                
+                 <!-- 行动倡议 -->
+                <div class="max-w-5xl mx-auto mb-16 fade-in-up" style="transition-delay: 200ms;">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-8">行动倡议</h3>
+                    <div class="grid md:grid-cols-3 gap-8 text-left">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 text-xl font-bold">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">立即尝试入门工具</h4>
+                                <p class="text-sm text-gray-500 font-light mt-1">鼓励每位研究员在日常非敏感工作中使用公域大模型（如Kimi），熟悉提示词技巧，培养“任务委派”的AI协作思维。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 text-xl font-bold">
+                               <i class="fas fa-flask"></i>
+                           </div>
+                           <div>
+                               <h4 class="font-semibold text-lg">启动小范围试点</h4>
+                               <p class="text-sm text-gray-500 font-light mt-1">在下一个案例项目中，选取一到两个研究员，尝试使用RAG工具管理项目的所有文献和公开资料，并记录其影响。</p>
+                           </div>
+                       </div>
+                        <div class="flex items-start gap-4">
+                           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 text-xl font-bold">
+                               <i class="fas fa-users"></i>
+                           </div>
+                           <div>
+                               <h4 class="font-semibold text-lg">组建内部学习小组</h4>
+                               <p class="text-sm text-gray-500 font-light mt-1">定期组织分享会，交流最新的AI工具、高效的提示词模板以及项目中的问题与解决方案，形成共同进步的氛围。</p>
+                           </div>
+                       </div>
+                    </div>
+                </div>
+
+                <!-- 未来展望 -->
+                <div class="max-w-4xl mx-auto p-8 rounded-2xl fade-in-up" style="background-image: var(--gradient-blue-purple); transition-delay: 400ms;">
+                     <h3 class="text-2xl font-bold text-white mb-4">未来展望：构建“复旦案例库专属知识大脑”</h3>
+                     <p class="text-white/80 font-light">
+                         我们的长期目标是构建一个服务于整个团队的、基于RAG架构的统一知识平台，覆盖所有历史项目资料。它将不仅是存档，更是能被智能查询和分析的动态知识资产，能够跨案例发现和总结管理规律，自动识别研究空白点，真正地沉淀项目智慧，激活历史数据。
+                     </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页面底部作者信息 -->
+    <footer class="py-8 bg-gray-100 border-t border-gray-200">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p class="text-sm">作者姓名: 李先刚</p>
+            <p class="text-xs mt-1">复旦大学管理学院KDCC案例中心 | AI赋能案例研究分享 | 2025年9月1日</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Dark/Light Mode has been removed ---
+
+        // --- Intersection Observer for Fade-in Animations ---
+        const sections = document.querySelectorAll('.fade-in-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+
+        // --- Interactive Workflow Logic ---
+        const workflowContainer = document.getElementById('interactive-workflow');
+        if (workflowContainer) {
+            const nodes = workflowContainer.querySelectorAll('.workflow-node');
+            const detailsPanels = workflowContainer.querySelectorAll('.workflow-details-panel');
+
+            // Set B1 as active by default
+            const b1Node = nodes[0];
+            const b1Details = document.getElementById('b1-details');
+            if(b1Node && b1Details){
+                b1Node.classList.add('active');
+                b1Details.classList.remove('hidden');
+            }
+
+            nodes.forEach(node => {
+                node.addEventListener('click', function() {
+                    const targetId = this.dataset.target;
+
+                    // Deactivate all nodes and hide all panels
+                    nodes.forEach(n => n.classList.remove('active'));
+                    detailsPanels.forEach(p => p.classList.add('hidden'));
+
+                    // Activate the clicked node
+                    this.classList.add('active');
+
+                    // Show the corresponding details panel
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.remove('hidden');
+                    }
+                });
+            });
+        }
+    });
+    </script>
+</body>
+</html>
+
